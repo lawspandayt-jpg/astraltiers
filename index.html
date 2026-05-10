@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crystal PvP Tierlist</title>
+    <link rel="preconnect" href="https://mc-heads.net" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Crystal PvP Tierlist home">
+        <span class="brand-mark">AT</span>
+        <span class="brand-text">Crystal Tiers</span>
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a class="nav-link is-muted" href="#">Home</a>
+        <a class="nav-link is-active" href="#rankings">Crystal PvP</a>
+        <a class="nav-link" id="discordNav" href="https://discord.gg/jZkRJUaxJz" target="_blank" rel="noreferrer">Discord</a>
+        <a class="nav-link" href="#api">API Docs</a>
+      </nav>
+
+      <label class="search">
+        <span class="search-icon">&#8981;</span>
+        <input id="playerSearch" type="search" placeholder="Search player..." autocomplete="off" />
+        <kbd>/</kbd>
+      </label>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Astral Tiers Rankings</p>
+          <h1>Astral Tiers</h1>
+          <p class="hero-copy">
+            Track players, regions, and Crystal PvP tiers from your Discord bot in a clean leaderboard layout.
+          </p>
+        </div>
+
+        <div class="hero-side" id="api">
+          <div class="status-card">
+            <span class="status-dot"></span>
+            <div>
+              <strong>Discord bot ready</strong>
+              <small id="dataSource">Using site data</small>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <a class="button primary" id="discordButton" href="https://discord.gg/jZkRJUaxJz" target="_blank" rel="noreferrer">Join Discord</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Tierlist stats">
+        <div class="stat">
+          <span>Total Players</span>
+          <strong id="totalPlayers">0</strong>
+        </div>
+        <div class="stat">
+          <span>Top Player</span>
+          <strong id="topPlayer">-</strong>
+        </div>
+        <div class="stat">
+          <span>Active Region</span>
+          <strong id="topRegion">-</strong>
+        </div>
+        <div class="stat">
+          <span>Updated</span>
+          <strong id="lastUpdated">Today</strong>
+        </div>
+      </section>
+
+      <section class="rankings-shell" id="rankings">
+        <div class="mode-tabs" role="tablist" aria-label="Ranking category">
+          <button class="mode-tab is-active" type="button" data-mode="crystal">
+            <span>&#9670;</span>
+            Crystal PvP
+          </button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-toolbar">
+            <div>
+              <h2 id="tableTitle">Crystal PvP Rankings</h2>
+              <p id="tableSubtext">Ranked by total combat score across every tracked mode.</p>
+            </div>
+
+            <a class="server-card discord-card" href="https://discord.gg/jZkRJUaxJz" target="_blank" rel="noreferrer">
+              <span class="info-pill">Discord</span>
+              <div>
+                <strong>Community</strong>
+                <span>Join Astral Tiers</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="table-head" aria-hidden="true">
+            <span>#</span>
+            <span>Player</span>
+            <span>Region</span>
+            <span>Tiers</span>
+          </div>
+
+          <div class="players" id="players"></div>
+          <p class="empty-state" id="emptyState" hidden>No players found. Connect your bot API or export players to data/players.js.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="data/players.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
